@@ -5,26 +5,7 @@ const backendPort = 3000;
 // The URL for your Node.js backend endpoint
 const API_URL = `http://localhost:${backendPort}/api/generate-mandate-config`;
 
-// --- HARDCODED MANDATE DATA ---
-// Replace the placeholder values with your required test/production data.
-// const HARDCODED_MANDATE_DATA = {
-//     // Unique Transaction/Consumer Data
-//     txnId: `TXN${Date.now()}`, 
-//     consumerId: 'CUST_A7890', 
-//     consumerMobileNo: '9876543210',
-//     consumerEmailId: 'test@example.com',
-    
-//     // Mandatory Mandate/Account Details (CRITICAL for Hash Generation)
-//     accountNo: '',
-//     accountHolderName: "",
-//     ifscCode: 'ICIC0000001',
-//     accountType: 'Saving',         // Required: Saving or Current
-//     debitStartDate: '00-00-0000',  // Format: dd-mm-yyyy (e.g., '01-01-2026')
-//     debitEndDate: '00-00-0000',    // Format: dd-mm-yyyy (e.g., '01-01-2050')
-//     maxAmount: '1',           // Must be a string
-//     amountType: 'M',               // M: Variable, F: Fixed
-//     frequency: 'MNTH',             // MNTH, QUART, ADHO, etc.
-// };
+
 
  const HARDCODED_MANDATE_DATA ={
     'tarCall': false,
@@ -37,12 +18,14 @@ const API_URL = `http://localhost:${backendPort}/api/generate-mandate-config`;
                 'enableSI':true
             },
             'consumerData': {
-                'merchantId': 'T1113512',
+                'merchantId': 'L1113512', //live merchant id 
                 // 'deviceId': 'WEBSH2',	//possible values 'WEBSH1' and 'WEBSH2'
                 'returnUrl': `http://localhost:${backendPort}/api/paynimo-response`,    //merchant response page URL
+                // 'returnUrl': `http://localhost:${backendPort}/api/paynimo-response`,    //merchant response page URL
                 'responseHandler': 'handleResponse',
                 'paymentMode': 'all',
-                'merchantLogoUrl': 'https://www.paynimo.com/CompanyDocs/company-logo-md.png',  //provided merchant logo will be displayed
+                // 'merchantLogoUrl': 'https://www.paynimo.com/CompanyDocs/company-logo-md.png',  //provided merchant logo will be displayed
+                'merchantLogoUrl': 'https://vilajavdekar.com/images/vilas-javdekar-logo.png',  //provided merchant logo will be displayed
                 'currency': 'INR',
                 'consumerId': 'c964634',  //Your unique consumer identifier to register a eMandate/eNACH
                 'consumerMobileNo': '9876543210',
@@ -59,12 +42,14 @@ const API_URL = `http://localhost:${backendPort}/api/generate-mandate-config`;
                     'BUTTON_COLOR_CODE_1': '#1969bb',   //merchant's button background color code
                     'BUTTON_COLOR_CODE_2': '#FFFFFF'   //provide merchant's suitable color code for button text
                 },
-                'accountNo': '',    //Pass this if accountNo is captured at merchant side for eMandate/eNACH
-                'accountHolderName': '',  //Pass this if accountHolderName is captured at merchant side for ICICI eMandate & eNACH registration this is mandatory field, if not passed from merchant Customer need to enter in Checkout UI.
+                'accountNo': '033801540082',    //Pass this if accountNo is captured at merchant side for eMandate/eNACH
+                // 'accountNo': '',    //Pass this if accountNo is captured at merchant side for eMandate/eNACH
+                'accountHolderName': 'CHAITANYA AVINASH UBALE',  //Pass this if accountHolderName is captured at merchant side for ICICI eMandate & eNACH registration this is mandatory field, if not passed from merchant Customer need to enter in Checkout UI.
+                // 'accountHolderName': '',  //Pass this if accountHolderName is captured at merchant side for ICICI eMandate & eNACH registration this is mandatory field, if not passed from merchant Customer need to enter in Checkout UI.
                 'ifscCode': 'ICIC0000001',        //Pass this if ifscCode is captured at merchant side.
                 'accountType': 'Saving',  //Required for eNACH registration this is mandatory field
-                'debitStartDate': '10-03-2019',
-                'debitEndDate': '01-03-2047',
+                'debitStartDate': '16-12-2025',
+                'debitEndDate': '31-12-2025',
                 'maxAmount': '1',
                 'amountType': 'M',
                 'frequency': 'MNTH'	//  Available options DAIL, WEEK, MNTH, QURT, MIAN, YEAR, BIMN and ADHO
@@ -171,3 +156,29 @@ const MandateRegistration = () => {
 };
 
 export default MandateRegistration;
+
+
+
+
+
+
+// --- HARDCODED MANDATE DATA ---
+// Replace the placeholder values with your required test/production data.
+// const HARDCODED_MANDATE_DATA = {
+//     // Unique Transaction/Consumer Data
+//     txnId: `TXN${Date.now()}`, 
+//     consumerId: 'CUST_A7890', 
+//     consumerMobileNo: '9876543210',
+//     consumerEmailId: 'test@example.com',
+    
+//     // Mandatory Mandate/Account Details (CRITICAL for Hash Generation)
+//     accountNo: '',
+//     accountHolderName: "",
+//     ifscCode: 'ICIC0000001',
+//     accountType: 'Saving',         // Required: Saving or Current
+//     debitStartDate: '00-00-0000',  // Format: dd-mm-yyyy (e.g., '01-01-2026')
+//     debitEndDate: '00-00-0000',    // Format: dd-mm-yyyy (e.g., '01-01-2050')
+//     maxAmount: '1',           // Must be a string
+//     amountType: 'M',               // M: Variable, F: Fixed
+//     frequency: 'MNTH',             // MNTH, QUART, ADHO, etc.
+// };
