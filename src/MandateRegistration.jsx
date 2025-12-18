@@ -6,7 +6,6 @@ const backendPort = 3000;
 const API_URL = `http://localhost:${backendPort}/api/generate-mandate-config`;
 
 
-
  const HARDCODED_MANDATE_DATA ={
     'tarCall': false,
             'features': {
@@ -21,13 +20,13 @@ const API_URL = `http://localhost:${backendPort}/api/generate-mandate-config`;
                 'merchantId': 'L1113512', //live merchant id 
                 // 'deviceId': 'WEBSH2',	//possible values 'WEBSH1' and 'WEBSH2'
                 'returnUrl': `http://localhost:${backendPort}/api/paynimo-response`,    //merchant response page URL
-                // 'returnUrl': `http://localhost:${backendPort}/api/paynimo-response`,    //merchant response page URL
-                'responseHandler': 'handleResponse',
+                // 'returnUrl': `http://localhost:5173/paynimoResponse`,    //merchant response page URL
+                'responseHandler': 'handlePaynimoResponse',
                 'paymentMode': 'all',
                 // 'merchantLogoUrl': 'https://www.paynimo.com/CompanyDocs/company-logo-md.png',  //provided merchant logo will be displayed
                 'merchantLogoUrl': 'https://vilajavdekar.com/images/vilas-javdekar-logo.png',  //provided merchant logo will be displayed
                 'currency': 'INR',
-                'consumerId': 'c964634',  //Your unique consumer identifier to register a eMandate/eNACH
+                'consumerId': 'c9646412',  //Your unique consumer identifier to register a eMandate/eNACH
                 'consumerMobileNo': '9876543210',
                 'consumerEmailId': 'test@test.com',
                 'txnId':  `TXN${Date.now()}`,   //Unique merchant transaction ID
@@ -62,6 +61,7 @@ const handlePaynimoResponse = (res) => {
     // Dispatches a custom event that the React component is listening for
     const event = new CustomEvent('paynimo-response', { detail: res });
     window.dispatchEvent(event);
+    console.log("Mandate Status (Received from Paynimo):", res);
 };
 
 // Attach the handler to the global window object
